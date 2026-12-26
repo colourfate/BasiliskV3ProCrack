@@ -4,7 +4,7 @@
 用途：**烧写改版固件 / 恢复原厂固件 / 图形化控制面板（DPI、回报率、滚轮模式与高精度档位、灯光等）**。
 本包为绿色免安装目录，**目标电脑无需安装 Python 或任何运行环境**。
 
-> 系统要求：Windows 10 / 11 x64；USB 有线连接鼠标；普通用户权限即可（不需要管理员）。
+> 系统要求：Windows 10 / 11 x64；**当前固件仅支持有线模式**（鼠标开关拨到 OFF，并用 USB 线连接电脑）；普通用户权限即可（不需要管理员）。
 
 ## 改版固件重点新增功能
 
@@ -21,6 +21,8 @@
   设备信息（固件版本、序列号、设备模式）、DPI 与 5 档 DPI 档位、USB 回报率（125 / 500 / 1000 Hz）、滚轮模式（无极 / 有齿）、
   滚轮加速、Smart Reel、滚轮 / Logo 亮度、灯效（关闭、静态颜色、光谱循环、波浪、呼吸、反应、自定义 1×13 逐列涂色）。
 - **其余行为与原厂一致**：鼠标移动 / 按键、滚轮方向、DPI 档位切换键、有齿 / 无极模式切换等均与改版前相同。
+
+> 说明：**当前固件仅支持有线模式**——需将鼠标开关拨到 OFF 并用 USB 线连接电脑，无线（2.4G / 蓝牙）模式未适配。
 
 ## ⚠ 重要：烧写改版固件后 Razer Synapse（雷云）/ 官方更新工具不再支持本鼠标
 
@@ -84,11 +86,12 @@ Synapse 配置。
 
 ### 2. 烧写改版固件
 
-1. 关闭控制面板（避免占用设备）。
-2. 双击 **`Flash_Firmware.cmd`**，等待显示 `FLASH OK`（约 15–25 秒，期间设备会断开并重新连接，属正常）。
-3. 若提示找不到设备但 bootloader 存在（或上次烧写中断），让鼠标进入 bootloader（重新插拔/按提示），
+1. **将鼠标开关拨到 OFF，并用 USB 线将鼠标连接到电脑**（有线模式）。
+2. 关闭控制面板（避免占用设备）。
+3. 双击 **`Flash_Firmware.cmd`**，等待显示 `FLASH OK`（约 15–25 秒，期间设备会断开并重新连接，属正常）。
+4. 若提示找不到设备但 bootloader 存在（或上次烧写中断），让鼠标进入 bootloader（重新插拔/按提示），
    双击 **`Flash_Firmware_Bootloader.cmd`**。
-4. 刷完后可运行 `CLI.cmd info` 或 `Start_GUI.cmd` 确认固件版本与功能正常。
+5. 刷完后可运行 `CLI.cmd info` 或 `Start_GUI.cmd` 确认固件版本与功能正常。
 
 烧写过程约 15–25 秒，期间设备会断开并重新连接，完成后自动恢复正常使用。烧写只写入鼠标固件，
 不会改动引导程序；可随时用 `Restore_Original.cmd` 恢复原厂固件。
@@ -98,7 +101,7 @@ Synapse 配置。
 
 ### 3. 恢复原厂固件
 
-双击 **`Restore_Original.cmd`**（设备已停在 bootloader 时用 `Restore_Original_Bootloader.cmd`），
+先将鼠标开关拨到 **OFF** 并用 USB 线连接电脑，再双击 **`Restore_Original.cmd`**（设备已停在 bootloader 时用 `Restore_Original_Bootloader.cmd`），
 显示 `FLASH OK` 后设备恢复为原厂 3.00.01（原厂固件、原厂滚轮行为、Razer Synapse 可正常识别）。
 恢复后本控制面板无法连接（原厂固件不支持高精度档位），属正常。
 
@@ -124,8 +127,9 @@ CLI.cmd effect custom "#ff0000,#cc0000,#990000,#660000,#330000,#000000,#000000,#
 
 ## 常见问题
 
-- **提示"patched Basilisk V3 Pro firmware not found"（未找到改版固件设备）**：设备当前是原厂固件或未连接；
-  先烧写改版固件（`Flash_Firmware.cmd`），或检查 USB 线/接口。
+- **提示"patched Basilisk V3 Pro firmware not found"（未找到改版固件设备）**：设备当前是原厂固件或未连接
+  （请确认鼠标开关拨到 OFF 并用 USB 线连接电脑）；先烧写改版固件（`Flash_Firmware.cmd`），或检查 USB 线/接口。
+- **支持无线（2.4G / 蓝牙）模式吗？** 当前改版固件**仅支持有线模式**：需用 USB 线连接电脑并将鼠标开关拨到 OFF；无线模式未适配。
 - **`Flash_Firmware.cmd` 提示找不到设备**：设备可能处于 bootloader 或异常状态 → 用 `Flash_Firmware_Bootloader.cmd`
   （按其提示重新插拔/等待 60 秒）；仍不行用 `Restore_Original_Bootloader.cmd` 恢复原厂。
 - **浏览器没有自动打开**：手动打开命令行窗口里打印的 `http://127.0.0.1:<端口>/` 地址；或换用 Edge/Chrome。
